@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Storage Dashboard</title>
+    <!-- Modern Typeface -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js for beautiful graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>❄️ Cold Storage Dashboard</h1>
+        <p class="subtitle">Live Monitoring System</p>
+        <div class="item-selector-container">
+            <label for="item-selector">Monitoring Item: </label>
+            <select id="item-selector">
+                <option value="">Loading items...</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Top Metrics Cards -->
+        <section class="metrics-grid">
+            <div class="card metric-card">
+                <div class="card-header">
+                    <h3>Temperature</h3>
+                    <span class="icon">🌡️</span>
+                </div>
+                <div class="card-body">
+                    <h2 id="temp-value" class="value">--</h2><span class="unit">°C</span>
+                </div>
+            </div>
+
+            <div class="card metric-card">
+                <div class="card-header">
+                    <h3>Humidity</h3>
+                    <span class="icon">💧</span>
+                </div>
+                <div class="card-body">
+                    <h2 id="humidity-value" class="value">--</h2><span class="unit">%</span>
+                </div>
+            </div>
+
+            <div class="card metric-card">
+                <div class="card-header">
+                    <h3>Ammonia (NH₃)</h3>
+                    <span class="icon">💨</span>
+                </div>
+                <div class="card-body">
+                    <h2 id="ammonia-value" class="value">--</h2><span class="unit">ppm</span>
+                </div>
+            </div>
+
+            <div class="card status-card safe" id="status-card">
+                <div class="card-header">
+                    <h3>Storage Status</h3>
+                    <span class="icon">🛡️</span>
+                </div>
+                <div class="card-body">
+                    <h2 id="status-text" class="status-indicator">STANDBY</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h3>Temperature Trend</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h3>Humidity Trend</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="humidityChart"></canvas>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h3>Ammonia Trend</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ammoniaChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
